@@ -9,6 +9,7 @@ import Training from "@/components/sections/Training";
 import Gallery from "@/components/sections/Gallery";
 import Blog from "@/components/sections/Blog";
 import Contact from "@/components/sections/Contact";
+import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
@@ -26,6 +27,8 @@ export default function Home() {
         <Blog />
         <Contact />
       </main>
+
+      <Footer />
     </>
   );
 }
