@@ -1,12 +1,25 @@
 import {
   GraduationCap,
   Users,
-  BadgeCheck,
+  Scissors,
   BriefcaseMedical,
+  School,
   ArrowRight,
+  CircleCheck,
 } from "lucide-react";
 
 import SectionTitle from "@/components/ui/SectionTitle";
+
+const programs = [
+  "Large Animal Clinical Medicine",
+  "Emergency Field Practice",
+  "Large Animal Surgery",
+  "Clinical Decision Making",
+  "Hands-On Rural Veterinary Training",
+  "Case-Based Learning",
+  "Field Problem Solving",
+  "Veterinary Mentorship",
+];
 
 const stats = [
   {
@@ -22,126 +35,153 @@ const stats = [
     label: "Years of Experience",
   },
   {
-    number: "Hands-On",
-    label: "Field-Based Learning",
-  },
-];
-
-const programs = [
-  {
-    title: "Large Animal Clinical Medicine",
-    description:
-      "Practical diagnosis, treatment planning, and disease management for livestock under real field conditions.",
-    icon: BriefcaseMedical,
-  },
-  {
-    title: "Emergency Field Practice",
-    description:
-      "Decision-making and rapid response techniques for emergency livestock cases.",
-    icon: BadgeCheck,
-  },
-  {
-    title: "Surgical Techniques",
-    description:
-      "Hands-on surgical procedures including preparation, execution, and post-operative management.",
-    icon: GraduationCap,
-  },
-  {
-    title: "Veterinary Mentorship",
-    description:
-      "Guidance for students and practicing veterinarians to build confidence and practical clinical skills.",
-    icon: Users,
+    number: "100%",
+    label: "Practical Learning",
   },
 ];
 
 export default function Training() {
   return (
-    <section id="training" className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="training" className="bg-white py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
           eyebrow="Training & Workshops"
           title="Veterinary Training & Professional Development"
-          description="Sharing practical knowledge and field experience to strengthen the next generation of veterinary professionals."
+          description="Helping veterinarians develop practical clinical skills through field-based learning, surgery, and hands-on mentorship."
         />
+
+        {/* Hero Image */}
+
+        <div className="mt-16 overflow-hidden rounded-3xl shadow-xl">
+          <img
+            src="https://picsum.photos/1400/650?random=601"
+            alt="Veterinary Training"
+            className="h-72 w-full object-cover md:h-96"
+          />
+        </div>
+
+        {/* Intro */}
+
+        <div className="mx-auto mt-12 max-w-4xl text-center">
+          <h3 className="text-3xl font-bold text-gray-900">
+            Learn From Real Veterinary Cases
+          </h3>
+
+          <p className="mt-6 leading-8 text-gray-600">
+            Dr. Sayeid Ariful Hasan has trained hundreds of veterinary
+            professionals through practical workshops, clinical mentoring,
+            surgical demonstrations, and rural field experience.
+          </p>
+        </div>
 
         {/* Statistics */}
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-2 gap-6 lg:grid-cols-4">
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-3xl bg-emerald-700 p-8 text-center text-white shadow-lg"
+              className="rounded-3xl bg-emerald-50 p-8 text-center"
             >
-              <h3 className="text-5xl font-extrabold">{stat.number}</h3>
+              <h3 className="text-4xl font-bold text-emerald-700">
+                {stat.number}
+              </h3>
 
-              <p className="mt-4 text-lg text-emerald-100">{stat.label}</p>
+              <p className="mt-3 text-gray-600">{stat.label}</p>
             </div>
           ))}
         </div>
 
         {/* Programs */}
 
-        <div className="mt-24 grid gap-8 md:grid-cols-2">
-          {programs.map((program) => {
-            const Icon = program.icon;
+        <div className="mt-20 grid gap-12 lg:grid-cols-2">
+          {/* Left */}
 
-            return (
-              <div
-                key={program.title}
-                className="rounded-2xl border p-8 transition hover:-translate-y-2 hover:border-emerald-600 hover:shadow-xl"
-              >
-                <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100">
-                  <Icon className="h-8 w-8 text-emerald-700" />
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
+              <School className="h-4 w-4" />
+              Training Programs
+            </div>
+
+            <h3 className="mt-6 text-3xl font-bold text-gray-900">
+              Practical Veterinary Education
+            </h3>
+
+            <p className="mt-6 leading-8 text-gray-600">
+              Every workshop focuses on developing practical skills that
+              veterinarians can immediately apply in real clinical and field
+              situations.
+            </p>
+
+            <div className="mt-10 grid gap-4">
+              {programs.map((program) => (
+                <div
+                  key={program}
+                  className="flex items-center gap-3 rounded-xl border bg-gray-50 p-4"
+                >
+                  <CircleCheck className="h-5 w-5 text-emerald-600" />
+
+                  <span>{program}</span>
                 </div>
+              ))}
+            </div>
+          </div>
 
-                <h3 className="text-2xl font-bold">{program.title}</h3>
+          {/* Right */}
 
-                <p className="mt-4 leading-8 text-gray-600">
-                  {program.description}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+          <div className="grid gap-6">
+            <div className="rounded-3xl bg-white p-8 shadow-md">
+              <GraduationCap className="mb-5 h-10 w-10 text-emerald-700" />
 
-        {/* Philosophy */}
+              <h4 className="text-2xl font-bold">Clinical Medicine</h4>
 
-        <div className="mt-24 rounded-3xl bg-gray-50 p-10">
-          <h3 className="text-3xl font-bold text-gray-900">
-            Our Training Philosophy
-          </h3>
+              <p className="mt-4 leading-7 text-gray-600">
+                Diagnosis, treatment planning, and practical disease management
+                through real-life case discussions.
+              </p>
+            </div>
 
-          <p className="mt-6 leading-8 text-gray-600">
-            We believe veterinary education should extend beyond classrooms.
-            Through practical field exposure, real clinical cases, and hands-on
-            surgical demonstrations, veterinarians gain the confidence and
-            skills needed to deliver better animal healthcare.
-          </p>
+            <div className="rounded-3xl bg-white p-8 shadow-md">
+              <Scissors className="mb-5 h-10 w-10 text-emerald-700" />
 
-          <p className="mt-6 leading-8 text-gray-600">
-            Every workshop is designed to bridge the gap between academic
-            knowledge and practical veterinary practice, helping participants
-            make sound clinical decisions in real-world situations.
-          </p>
+              <h4 className="text-2xl font-bold">Surgical Workshops</h4>
+
+              <p className="mt-4 leading-7 text-gray-600">
+                Hands-on surgical demonstrations covering common and emergency
+                large animal procedures.
+              </p>
+            </div>
+
+            <div className="rounded-3xl bg-white p-8 shadow-md">
+              <BriefcaseMedical className="mb-5 h-10 w-10 text-emerald-700" />
+
+              <h4 className="text-2xl font-bold">Emergency Field Practice</h4>
+
+              <p className="mt-4 leading-7 text-gray-600">
+                Learn how to diagnose and manage challenging livestock
+                emergencies under real field conditions.
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* CTA */}
 
-        <div className="mt-20 rounded-3xl bg-emerald-700 p-10 text-center text-white">
-          <GraduationCap className="mx-auto mb-6 h-14 w-14" />
+        <div className="mt-20 rounded-3xl bg-emerald-700 p-8 text-center text-white md:p-12">
+          <Users className="mx-auto mb-6 h-14 w-14" />
 
           <h3 className="text-3xl font-bold">
-            Interested in Veterinary Training?
+            Interested in a Veterinary Workshop?
           </h3>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-emerald-100">
-            Join practical workshops and mentorship programs focused on large
-            animal medicine, emergency care, surgical techniques, and
-            field-based veterinary practice.
+            Whether you're a veterinary student, a newly graduated veterinarian,
+            or an experienced practitioner looking to sharpen your clinical and
+            surgical skills, our practical training programs are designed to
+            help you grow.
           </p>
 
-          <button className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-emerald-700 transition hover:bg-gray-100">
-            Contact for Training
+          <button className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-emerald-700 transition hover:bg-gray-100">
+            Learn About Upcoming Workshops
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>

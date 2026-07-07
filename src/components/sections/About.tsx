@@ -1,165 +1,189 @@
 import {
-  Award,
+  Building2,
   Microscope,
   ShieldCheck,
   Stethoscope,
-  Syringe,
-  Tractor,
-  UserRound,
+  GraduationCap,
+  Scissors,
+  HeartHandshake,
+  Award,
 } from "lucide-react";
-import SectionTitle from "../ui/SectionTitle";
+
+import SectionTitle from "@/components/ui/SectionTitle";
 
 const features = [
   {
-    title: "12+ Years Experience",
+    icon: <Building2 className="h-6 w-6 text-emerald-600" />,
+    title: "Field-Based Expertise",
     description:
-      "More than a decade of practical veterinary care in livestock and field conditions.",
-    icon: Award,
+      "Practical veterinary care built on years of real-world livestock and pet healthcare.",
   },
   {
-    title: "Large Animal Surgery",
+    icon: <Scissors className="h-6 w-6 text-emerald-600" />,
+    title: "Advanced Surgery",
     description:
-      "Experienced in advanced surgical procedures for cattle and other large animals.",
-    icon: Syringe,
+      "Experienced in large animal surgical procedures and emergency operations.",
   },
   {
+    icon: <Microscope className="h-6 w-6 text-emerald-600" />,
     title: "Laboratory Diagnosis",
     description:
-      "Laboratory-supported examinations for better diagnosis and treatment planning.",
-    icon: Microscope,
+      "Evidence-based diagnosis through microscopy and laboratory-supported evaluations.",
   },
   {
-    title: "Emergency Care",
-    description:
-      "Rapid response for emergency livestock cases and critical field situations.",
-    icon: ShieldCheck,
-  },
-  {
+    icon: <GraduationCap className="h-6 w-6 text-emerald-600" />,
     title: "Veterinary Training",
     description:
-      "Hands-on training and mentorship for veterinary professionals.",
-    icon: UserRound,
-  },
-  {
-    title: "Rural Field Expertise",
-    description:
-      "Practical solutions designed for real-world farming and rural veterinary practice.",
-    icon: Tractor,
+      "Providing hands-on mentorship and clinical training for veterinary professionals.",
   },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Section Heading */}
-
+    <section id="about" className="bg-white py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
           eyebrow="About Us"
           title="Trusted Veterinary Care with Practical Field Expertise"
-          description="Siddiqa Veterinary Clinic is a professional veterinary healthcare
-            and training center dedicated to livestock and pet animal care
-            throughout Bangladesh."
+          description="Siddiqa Veterinary Clinic provides professional veterinary healthcare, surgery, emergency services, laboratory diagnosis, and veterinary education throughout Bangladesh."
         />
 
-        {/* Two Column */}
+        {/* Main Content */}
 
-        <div className="grid gap-12 lg:grid-cols-2">
-          {/* Clinic */}
+        <div className="mt-16 grid items-center gap-12 lg:grid-cols-2">
+          {/* Left */}
 
-          <div className="rounded-2xl border bg-gray-50 p-8 shadow-sm">
-            <div className="mb-6 flex items-center gap-3">
-              <Stethoscope className="h-8 w-8 text-emerald-700" />
-
-              <h3 className="text-2xl font-bold">Our Clinic</h3>
+          <div>
+            <div className="overflow-hidden rounded-3xl shadow-xl">
+              <img
+                src="https://picsum.photos/700/850?random=301"
+                alt="Veterinary Clinic"
+                className="h-full w-full object-cover"
+              />
             </div>
-
-            <p className="mb-6 leading-8 text-gray-600">
-              Siddiqa Veterinary Clinic was established with the vision of
-              providing reliable, practical, and science-based veterinary
-              services for livestock owners and animal caregivers.
-            </p>
-
-            <p className="leading-8 text-gray-600">
-              We combine advanced surgical care, clinical medicine,
-              laboratory-supported diagnosis, emergency response services, and
-              professional veterinary education to improve animal healthcare and
-              farmer confidence.
-            </p>
           </div>
 
-          {/* Doctor */}
+          {/* Right */}
 
-          <div className="rounded-2xl border bg-gray-50 p-8 shadow-sm">
-            <div className="mb-6 flex items-center gap-3">
-              <UserRound className="h-8 w-8 text-emerald-700" />
+          <div>
+            <span className="rounded-full bg-emerald-100 px-4 py-2 text-sm font-semibold text-emerald-700">
+              Led by Dr. Sayeid Ariful Hasan
+            </span>
 
-              <h3 className="text-2xl font-bold">
-                Meet Dr. Sayeid Ariful Hasan
+            <h2 className="mt-6 text-3xl font-bold text-gray-900 sm:text-4xl">
+              Professional Veterinary Healthcare Built on Experience
+            </h2>
+
+            <p className="mt-6 leading-8 text-gray-600">
+              Siddiqa Veterinary Clinic combines over 12 years of practical
+              veterinary experience with modern diagnostic methods, advanced
+              surgical procedures, emergency livestock care, and professional
+              veterinary training.
+            </p>
+
+            <p className="mt-4 leading-8 text-gray-600">
+              Our mission is to provide ethical, science-based veterinary care
+              that improves animal health while supporting livestock owners, pet
+              owners, and veterinary professionals.
+            </p>
+
+            {/* Stats */}
+
+            <div className="mt-10 grid grid-cols-2 gap-4">
+              <div className="rounded-2xl bg-emerald-50 p-6">
+                <h3 className="text-3xl font-bold text-emerald-700">12+</h3>
+                <p className="mt-2 text-gray-600">Years of Experience</p>
+              </div>
+
+              <div className="rounded-2xl bg-emerald-50 p-6">
+                <h3 className="text-3xl font-bold text-emerald-700">500+</h3>
+                <p className="mt-2 text-gray-600">Veterinarians Trained</p>
+              </div>
+
+              <div className="rounded-2xl bg-emerald-50 p-6">
+                <h3 className="text-3xl font-bold text-emerald-700">50+</h3>
+                <p className="mt-2 text-gray-600">Surgical Trainees</p>
+              </div>
+
+              <div className="rounded-2xl bg-emerald-50 p-6">
+                <h3 className="text-3xl font-bold text-emerald-700">24/7</h3>
+                <p className="mt-2 text-gray-600">Emergency Support</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Features */}
+
+        <div className="mt-20 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {features.map((feature) => (
+            <div
+              key={feature.title}
+              className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:-translate-y-2 hover:shadow-lg"
+            >
+              <div className="mb-5 inline-flex rounded-xl bg-emerald-100 p-3">
+                {feature.icon}
+              </div>
+
+              <h3 className="text-xl font-bold text-gray-900">
+                {feature.title}
               </h3>
+
+              <p className="mt-4 leading-7 text-gray-600">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Philosophy */}
+
+        <div className="mt-20 rounded-3xl bg-emerald-700 p-8 text-white md:p-12">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
+            <div className="rounded-2xl bg-white/10 p-4">
+              <HeartHandshake className="h-12 w-12" />
             </div>
 
-            <p className="mb-6 leading-8 text-gray-600">
-              Founder & Chief Veterinary Surgeon with over
-              <strong> 12+ years of experience </strong>
-              in large animal surgery, veterinary medicine, emergency livestock
-              care, and rural veterinary practice.
-            </p>
+            <div className="flex-1">
+              <h3 className="text-3xl font-bold">Our Veterinary Philosophy</h3>
 
-            <p className="leading-8 text-gray-600">
-              His work combines practical field expertise, advanced surgical
-              decision-making, emergency case management, veterinary mentorship,
-              and laboratory-supported diagnosis to provide ethical and
-              effective animal healthcare.
-            </p>
+              <p className="mt-4 max-w-4xl leading-8 text-emerald-100">
+                We believe veterinary care should be practical, ethical,
+                science-based, and accessible. Every diagnosis, treatment, and
+                surgical decision is guided by experience, compassion, and a
+                commitment to improving animal health.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Mission */}
+        {/* Why Trust Us */}
 
-        <div className="mt-20 rounded-3xl bg-emerald-700 p-10 text-center text-white">
-          <h3 className="text-3xl font-bold">Our Mission</h3>
+        <div className="mt-20">
+          <SectionTitle
+            eyebrow="Why Choose Us"
+            title="Why Farmers & Veterinary Professionals Trust Us"
+            description="Years of experience, practical expertise, and a commitment to quality veterinary care."
+          />
 
-          <p className="mx-auto mt-6 max-w-4xl text-lg leading-8 text-emerald-50">
-            To advance livestock healthcare through professional veterinary
-            practice, emergency support, modern diagnosis, surgical excellence,
-            and continuous veterinary education—serving both farmers and
-            veterinary professionals with dedication and responsibility.
-          </p>
-        </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              "12+ Years of Veterinary Experience",
+              "Advanced Large Animal Surgery",
+              "Emergency Field Expertise",
+              "Laboratory-Supported Diagnosis",
+              "Veterinary Training & Mentorship",
+              "Trusted by Livestock Farmers",
+            ].map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-4 rounded-2xl border bg-white p-6 shadow-sm"
+              >
+                <Award className="h-7 w-7 text-emerald-600" />
 
-        {/* Why Choose Us */}
-
-        <div className="mt-24">
-          <div className="mb-12 text-center">
-            <h3 className="text-4xl font-bold">Why People Trust Us</h3>
-
-            <p className="mt-4 text-gray-600">
-              Experience, ethics, practical knowledge, and compassionate care.
-            </p>
-          </div>
-
-          <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-            {features.map((feature) => {
-              const Icon = feature.icon;
-
-              return (
-                <div
-                  key={feature.title}
-                  className="rounded-2xl border p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
-                >
-                  <Icon className="mb-5 h-10 w-10 text-emerald-700" />
-
-                  <h4 className="mb-3 text-xl font-semibold">
-                    {feature.title}
-                  </h4>
-
-                  <p className="leading-7 text-gray-600">
-                    {feature.description}
-                  </p>
-                </div>
-              );
-            })}
+                <span className="font-medium text-gray-800">{item}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

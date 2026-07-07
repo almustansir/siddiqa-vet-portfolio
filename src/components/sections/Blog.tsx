@@ -1,83 +1,89 @@
-import { ArrowRight, Calendar, BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, Clock, User } from "lucide-react";
+
 import SectionTitle from "@/components/ui/SectionTitle";
 
 const posts = [
   {
     title: "Cow C-Section Management",
     category: "Surgery",
-    date: "Coming Soon",
-    image: "https://picsum.photos/600/400?random=21",
-    excerpt:
-      "Learn the essentials of planning, performing, and managing recovery after a cattle C-section.",
+    readTime: "6 min read",
+    image: "https://picsum.photos/700/500?random=901",
+    date: "June 2026",
   },
   {
-    title: "Preventing FMD Complications",
-    category: "Disease Prevention",
-    date: "Coming Soon",
-    image: "https://picsum.photos/600/400?random=22",
-    excerpt:
-      "Discover practical steps farmers can take to reduce complications caused by Foot-and-Mouth Disease.",
+    title: "FMD Complication Prevention",
+    category: "Clinical Medicine",
+    readTime: "5 min read",
+    image: "https://picsum.photos/700/500?random=902",
+    date: "May 2026",
   },
   {
     title: "Emergency Bloat Management",
     category: "Emergency Care",
-    date: "Coming Soon",
-    image: "https://picsum.photos/600/400?random=23",
-    excerpt:
-      "Recognize the early signs of bloat and understand when emergency veterinary intervention is needed.",
-  },
-  {
-    title: "Post-Surgical Animal Care",
-    category: "Recovery",
-    date: "Coming Soon",
-    image: "https://picsum.photos/600/400?random=24",
-    excerpt:
-      "Proper post-operative care is essential for faster healing and improved recovery outcomes.",
+    readTime: "7 min read",
+    image: "https://picsum.photos/700/500?random=903",
+    date: "April 2026",
   },
 ];
 
 export default function Blog() {
   return (
-    <section id="blog" className="bg-white py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="blog" className="bg-white py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          eyebrow="Veterinary Knowledge"
-          title="Latest Articles & Resources"
-          description="Educational content designed to help livestock owners, animal caregivers, and veterinary professionals make informed decisions."
+          eyebrow="Knowledge Center"
+          title="Veterinary Articles & Clinical Insights"
+          description="Educational resources covering surgery, clinical medicine, emergency care, livestock management, and practical veterinary knowledge."
         />
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+        {/* Featured Articles */}
+
+        <div className="mt-16 grid gap-8 lg:grid-cols-3">
           {posts.map((post) => (
             <article
               key={post.title}
-              className="group overflow-hidden rounded-3xl border bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              className="group overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
             >
+              {/* Image */}
+
               <div className="overflow-hidden">
                 <img
                   src={post.image}
                   alt={post.title}
-                  className="h-56 w-full object-cover transition duration-500 group-hover:scale-110"
+                  className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
                 />
               </div>
 
-              <div className="p-6">
-                <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-700">
+              {/* Content */}
+
+              <div className="p-8">
+                <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-700">
                   {post.category}
                 </span>
 
-                <h3 className="mt-5 text-xl font-bold text-gray-900">
+                <h3 className="mt-5 text-2xl font-bold text-gray-900">
                   {post.title}
                 </h3>
 
-                <div className="mt-4 flex items-center gap-2 text-sm text-gray-500">
-                  <Calendar className="h-4 w-4" />
-                  {post.date}
+                <div className="mt-5 flex flex-wrap gap-4 text-sm text-gray-500">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="h-4 w-4" />
+                    {post.date}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-4 w-4" />
+                    {post.readTime}
+                  </div>
                 </div>
 
-                <p className="mt-5 leading-7 text-gray-600">{post.excerpt}</p>
+                <p className="mt-6 leading-7 text-gray-600">
+                  Practical guidance based on clinical experience, field cases,
+                  and evidence-based veterinary medicine.
+                </p>
 
-                <button className="mt-6 inline-flex items-center gap-2 font-semibold text-emerald-700 transition hover:gap-3">
-                  Read More
+                <button className="mt-8 inline-flex items-center gap-2 font-semibold text-emerald-700 transition group-hover:gap-3">
+                  Read Article
                   <ArrowRight className="h-5 w-5" />
                 </button>
               </div>
@@ -85,21 +91,25 @@ export default function Blog() {
           ))}
         </div>
 
-        {/* Bottom CTA */}
+        {/* Bottom Banner */}
 
-        <div className="mt-20 rounded-3xl bg-emerald-700 p-10 text-center text-white">
+        <div className="mt-20 rounded-3xl bg-emerald-700 p-8 text-center text-white md:p-12">
           <BookOpen className="mx-auto mb-6 h-14 w-14" />
 
-          <h3 className="text-3xl font-bold">Learn More About Animal Health</h3>
+          <h3 className="text-3xl font-bold">
+            Learn Through Practical Veterinary Knowledge
+          </h3>
 
           <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-emerald-100">
-            Our blog shares practical veterinary knowledge on surgery, livestock
-            diseases, emergency care, preventive medicine, and animal management
-            to support healthier animals and better farming practices.
+            Our blog shares practical tips, surgical insights, emergency
+            management techniques, livestock healthcare guidance, and
+            educational resources for veterinarians, students, and animal
+            owners.
           </p>
 
-          <button className="mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 font-semibold text-emerald-700 transition hover:bg-gray-100">
-            View All Articles
+          <button className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-emerald-700 transition hover:bg-gray-100">
+            <User className="h-5 w-5" />
+            Browse All Articles
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>

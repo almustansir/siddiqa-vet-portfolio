@@ -1,105 +1,111 @@
-import { Camera, ArrowRight } from "lucide-react";
+import {
+  Camera,
+  Images,
+  Scissors,
+  Truck,
+  GraduationCap,
+  ArrowRight,
+} from "lucide-react";
+
 import SectionTitle from "@/components/ui/SectionTitle";
 
-const galleryItems = [
+const gallery = Array.from({ length: 8 }, (_, i) => ({
+  id: i + 1,
+  image: `https://picsum.photos/600/600?random=${700 + i}`,
+}));
+
+const highlights = [
   {
-    title: "Large Animal Surgery",
-    category: "Surgical Case",
-    image: "https://picsum.photos/600/400?random=1",
+    icon: <Scissors className="h-8 w-8 text-emerald-700" />,
+    title: "50+ Surgical Procedures",
+    description: "Complex and emergency large animal surgeries.",
   },
   {
-    title: "Emergency Field Visit",
-    category: "Field Service",
-    image: "https://picsum.photos/600/400?random=2",
+    icon: <Truck className="h-8 w-8 text-emerald-700" />,
+    title: "Field Veterinary Care",
+    description: "Emergency livestock treatment in real field conditions.",
   },
   {
-    title: "Veterinary Training Workshop",
-    category: "Training",
-    image: "https://picsum.photos/600/400?random=3",
-  },
-  {
-    title: "Clinical Diagnosis",
-    category: "Laboratory",
-    image: "https://picsum.photos/600/400?random=4",
-  },
-  {
-    title: "Livestock Treatment",
-    category: "Veterinary Medicine",
-    image: "https://picsum.photos/600/400?random=5",
-  },
-  {
-    title: "Recovery & Follow-Up",
-    category: "Patient Care",
-    image: "https://picsum.photos/600/400?random=6",
+    icon: <GraduationCap className="h-8 w-8 text-emerald-700" />,
+    title: "Veterinary Training",
+    description: "Hands-on workshops and professional mentoring.",
   },
 ];
 
 export default function Gallery() {
   return (
-    <section id="gallery" className="bg-gray-50 py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section id="gallery" className="bg-gray-50 py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
-          eyebrow="Case Studies / Gallery"
-          title="Field Experience & Surgical Expertise"
-          description="A glimpse into our work—from emergency field visits and surgical procedures to veterinary training and compassionate animal care."
+          eyebrow="Gallery"
+          title="Field Cases & Clinical Experience"
+          description="A glimpse into our surgical procedures, emergency veterinary services, clinical practice, and professional training activities."
         />
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryItems.map((item) => (
+        {/* Featured Image */}
+
+        <div className="mt-16 overflow-hidden rounded-3xl shadow-xl">
+          <img
+            src="https://picsum.photos/1400/700?random=800"
+            alt="Featured Veterinary Case"
+            className="h-72 w-full object-cover transition duration-500 hover:scale-105 md:h-112.5"
+          />
+        </div>
+
+        {/* Gallery Grid */}
+
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+          {gallery.map((photo) => (
             <div
-              key={item.title}
-              className="group overflow-hidden rounded-3xl bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+              key={photo.id}
+              className="group overflow-hidden rounded-2xl shadow-md"
             >
-              <div className="overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="h-64 w-full object-cover transition duration-500 group-hover:scale-110"
-                />
-              </div>
-
-              <div className="p-6">
-                <span className="inline-block rounded-full bg-emerald-100 px-3 py-1 text-sm font-medium text-emerald-700">
-                  {item.category}
-                </span>
-
-                <h3 className="mt-4 text-2xl font-bold text-gray-900">
-                  {item.title}
-                </h3>
-
-                <p className="mt-3 leading-7 text-gray-600">
-                  This placeholder will later be replaced with a real case
-                  study, procedure summary, or gallery description.
-                </p>
-              </div>
+              <img
+                src={photo.image}
+                alt={`Gallery ${photo.id}`}
+                className="aspect-square w-full object-cover transition duration-500 group-hover:scale-110"
+              />
             </div>
           ))}
         </div>
 
-        <div className="mt-20 rounded-3xl bg-white p-10 shadow-sm">
-          <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
-            <div className="flex items-center gap-5">
-              <div className="rounded-2xl bg-emerald-100 p-4">
-                <Camera className="h-10 w-10 text-emerald-700" />
+        {/* Highlights */}
+
+        <div className="mt-20 grid gap-6 md:grid-cols-3">
+          {highlights.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-3xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-2 hover:shadow-lg"
+            >
+              <div className="mb-6 inline-flex rounded-2xl bg-emerald-100 p-4">
+                {item.icon}
               </div>
 
-              <div>
-                <h3 className="text-3xl font-bold text-gray-900">
-                  Real Cases. Real Results.
-                </h3>
+              <h3 className="text-2xl font-bold text-gray-900">{item.title}</h3>
 
-                <p className="mt-2 text-gray-600">
-                  Browse our surgical procedures, emergency field visits,
-                  workshops, and successful treatment outcomes.
-                </p>
-              </div>
+              <p className="mt-4 leading-7 text-gray-600">{item.description}</p>
             </div>
+          ))}
+        </div>
 
-            <button className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-6 py-3 font-semibold text-white transition hover:bg-emerald-800">
-              View Full Gallery
-              <ArrowRight className="h-5 w-5" />
-            </button>
-          </div>
+        {/* CTA */}
+
+        <div className="mt-20 rounded-3xl bg-emerald-700 p-8 text-center text-white md:p-12">
+          <Images className="mx-auto mb-6 h-14 w-14" />
+
+          <h3 className="text-3xl font-bold">More Cases Coming Soon</h3>
+
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-emerald-100">
+            This gallery will soon feature real surgical procedures, emergency
+            field visits, veterinary workshops, and successful treatment cases
+            from Siddiqa Veterinary Clinic.
+          </p>
+
+          <button className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-8 py-4 font-semibold text-emerald-700 transition hover:bg-gray-100">
+            <Camera className="h-5 w-5" />
+            View Complete Gallery
+            <ArrowRight className="h-5 w-5" />
+          </button>
         </div>
       </div>
     </section>
